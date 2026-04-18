@@ -27,12 +27,12 @@
 			"outputPath": ""
 		},
 		"useIsolateContext": true,
-		"useCompilerModule": true,
+		"useCompilerModule": false,
 		"userConfirmedUseCompilerModuleSwitch": false
 	},
 	"compileType": "miniprogram",
 	"libVersion": "2.9.2",
-	"appid": "wx24740504df6ba224",
+	"appid": "wxf571bb91a7e54166",
 	"projectname": "miniprogram-1",
 	"debugOptions": {
 		"hidedInDevtools": []

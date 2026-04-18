@@ -1,0 +1,87 @@
+
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="header-card">
+    <view class="status-indicator {{isPolling ? 'active' : ''}}"></view>
+    <text class="status-text">{{isPolling ? '设备数据实时接收中...' : '离线/未开启自动接收'}}</text>
+  </view>
+
+  <!-- 设备数据展示卡片区 -->
+  <view class="data-section">
+    <view class="section-title">实时数据 <text class="report-time" wx:if="{{reportTime}}">更新于: {{reportTime}}</text></view>
+    <view class="data-grid" wx:if="{{deviceData && objectKeys.length > 0}}">
+      <view class="data-card" wx:for="{{objectKeys}}" wx:key="*this" wx:for-item="key">
+        <view class="data-icon">📊</view>
+        <view class="data-info">
+          <text class="data-title">{{key}}</text>
+          <text class="data-value">{{deviceData[key]}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-data" wx:else>
+      暂无数据，请点击连接获取
+    </view>
+  </view>
+
+  <!-- 控制面板 -->
+    <!-- 控制面板 -->
+  <view class="control-panel">
+    <view class="combtn font16 color-fff _w100 {{isPolling ? 'bg-danger' : 'bg-success'}}" bindtap="loginAndFetch">
+      {{isPolling ? '停止接收数据' : '连接自动接收'}}
+    </view>
+    
+    <!-- 快捷指令控制区 -->
+    <view class="section-title" style="margin-top: 30rpx;">快捷指令下发</view>
+    <view style="display: flex; flex-wrap: wrap; margin-bottom: 20rpx; padding:0 10rpx;">
+      <!-- 锁控制，根据配置：command_name 为 lock，参数为 setLock -->
+      <view class="combtn font14 color-fff" style="background-color: #f5222d; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="lock" data-cmdkey="setLock" data-val="true">锁定(true)</view>
+      <view class="combtn font14 color-fff" style="background-color: #07c160; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="lock" data-cmdkey="setLock" data-val="false">开锁(false)</view>
+    </view>
+    <view style="display: flex; flex-wrap: wrap; padding:0 10rpx;">
+      <!-- 警报控制，如果也是同样结构可以改成其他的 -->
+      <view class="combtn font14 color-fff" style="background-color: #fa8c16; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="alarm" data-cmdkey="vibrationAlarm" data-val="true">报警开(true)</view>
+      <view class="combtn font14 color-fff" style="background-color: #8c8c8c; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="alarm" data-cmdkey="vibrationAlarm" data-val="false">报警关(false)</view>
+    </view>
+
+    <view class="combtn font16 color-fff _w100" style="background-color: #fa8c16; margin-top:30rpx;" bindtap="diagnoseAccess">云端权限诊断</view>
+  </view>
+
+  <!-- 配置区域 (可折叠或放到底部) -->
+  <view class="config-section">
+    <view class="section-title">连接配置</view>
+    <view class="bg-fff p-lr30 border-t config-box">
+      <view class="ipt-wrap border-b flex ai-center">
+        <label for="" class="font14">IAM域ID</label>
+        <input type="text" class="ml40 flex1" maxlength="64" placeholder="可选：优先使用域ID登录" value="{{iamDomainId}}" bindinput="getIamDomainId"></input>
+      </view>
+      <view class="ipt-wrap border-b flex ai-center">
+        <label for="" class="font14">IAM域名</label>
+        <input type="text" class="ml40 flex1" maxlength="64" placeholder="账号所属域名(常与账号相同)" value="{{iamDomain}}" bindinput="getIamDomain"></input>
+      </view>
+      <view class="ipt-wrap border-b flex ai-center">
+        <label for="" class="font14">华为云账号</label>
+        <input type="text" class="ml40 flex1" maxlength="64" placeholder="华为云IAM登录名" value="{{iamName}}" bindinput="getIamName"></input>
+      </view>
+      <view class="ipt-wrap border-b flex ai-center">
+        <label for="" class="font14">华为云密码</label>
+        <input type="text" class="ml40 flex1" maxlength="64" password="true" placeholder="华为云登录密码" value="{{iamPwd}}" bindinput="getIamPwd"></input>
+      </view>
+      <view class="ipt-wrap border-b flex ai-center">
+        <label for="" class="font14">项目ID</label>
+        <input type="text" class="ml40 flex1" maxlength="64" placeholder="北京四(cn-north-4)项目ID" value="{{projectId}}" bindinput="getProjectId"></input>
+      </view>
+      <view class="ipt-wrap border-b flex ai-center">
+        <label for="" class="font14">真实设备ID</label>
+        <input type="text" class="ml40 flex1" maxlength="100" placeholder="ESP32对应的设备ID" value="{{esp32Id}}" bindinput="getEsp32Id"></input>
+      </view>
+    </view>
+  </view>
+
+  <!-- 原始日志 (开发调试用) -->
+  <view class="page-section">
+    <view class="weui-cells__title section-title">调试日志：</view>
+    <view class="textarea-wrp">
+      <textarea auto-focus="true" auto-height="true" maxlength="-1" value="{{log}}"/>
+    </view>
+  </view>
+</view>

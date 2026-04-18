@@ -1,13 +1,34 @@
 {
   "pages": [
-    "pages/userAuth/userAuth"
+    "pages/connect/connect",
+    "pages/publish/publish",
+    "pages/subscribe/subscribe"
   ],
-  "window": {
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "WeChat",
-    "navigationBarTextStyle": "black"
+  "tabBar": {
+    "color": "#FCFCFC",
+    "selectedColor": "#51A937",
+    "borderStyle": "white",
+    "backgroundColor": "#191919",
+    "list": [
+      {
+        "pagePath": "pages/connect/connect",
+        "iconPath": "images/icon_cloud_dark.png",
+        "selectedIconPath": "images/icon_cloud_HL.png",
+        "text": "连接到平台"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "iconPath": "images/icon_cloud_dark.png",
+        "selectedIconPath": "images/icon_cloud_HL.png",
+        "text": "上报数据"
+      },
+      {
+        "pagePath": "pages/subscribe/subscribe",
+        "iconPath": "images/icon_cloud_dark.png",
+        "selectedIconPath": "images/icon_cloud_HL.png",
+        "text": "订阅topic"
+      }
+    ]
   },
-  "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap52.json"
 }

@@ -237,12 +237,10 @@ Page({
       clearInterval(that.data.pollTimer);
     }
     
-    // 设置5秒轮询查数据
-    const timer = setInterval(() => {
-      that.getDeviceShadow(token, true); // true表示由于定时器触发，不显示loading
-    }, 5000);
-    
-    that.setData({ pollTimer: timer });
+      // 设置1秒轮询查数据，提高实时性
+      const timer = setInterval(() => {
+        that.getDeviceShadow(token, true); // true表示由于定时器触发，不显示loading
+      }, 1000);    that.setData({ pollTimer: timer });
     that.appendLog("已开启自动接收模式（间隔5秒查影子）");
   },
 
@@ -319,10 +317,13 @@ Page({
 
           const beijingTime = that.formatBeijingTime(reportTime) || "未知时间";
           
+          // 只保留布尔类型的数据键值 (过滤掉数值和字符串)
+          const booleanKeys = Object.keys(properties).filter(key => typeof properties[key] === 'boolean');
+
           // 渲染数据到UI
           that.setData({
             deviceData: properties,
-            objectKeys: Object.keys(properties),
+            objectKeys: booleanKeys,
             reportTime: beijingTime
           });
 
@@ -346,9 +347,16 @@ Page({
     const cmdKey = e.currentTarget.dataset.cmdkey;
     let cmdVal = e.currentTarget.dataset.val;
 
-    // 将字符串形式的 'true' / 'false' 转换为布尔值
-    if (cmdVal === 'true') cmdVal = true;
-    if (cmdVal === 'false') cmdVal = false;
+    // 格式转换：布尔值
+    if (cmdVal === 'true') {
+      cmdVal = true;
+    } else if (cmdVal === 'false') {
+      cmdVal = false;
+    } 
+    // 格式转换：如果是纯数字字符串（如 "10000", "0"），转为整型(int)
+    else if (!isNaN(cmdVal) && cmdVal !== '') {
+      cmdVal = parseInt(cmdVal, 10000);
+    }
 
     if (!that.data.token) {
       that.appendLog('本地无Token，自动先获取Token...');

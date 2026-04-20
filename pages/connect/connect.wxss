@@ -131,18 +131,15 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  justify-content: center;
   margin-bottom: 20rpx;
   box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
-}
-
-.data-icon {
-  font-size: 40rpx;
-  margin-right: 20rpx;
 }
 
 .data-info {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .data-title {
@@ -180,4 +177,64 @@
   color: #666;
   max-height: 400rpx;
   overflow-y: auto;
+}
+
+.log-section {
+  background-color: #1e1e1e;
+  border-radius: 10rpx;
+  margin: 20rpx 30rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.3);
+}
+
+.log-header {
+  background-color: #333;
+  padding: 10rpx 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1rpx solid #000;
+  position: relative;
+}
+
+.log-dots {
+  display: flex;
+  gap: 10rpx;
+  position: absolute;
+  left: 20rpx;
+}
+
+.dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+}
+
+.dot.red { background-color: #ff5f56; }
+.dot.yellow { background-color: #ffbd2e; }
+.dot.green { background-color: #27c93f; }
+
+.log-title {
+  color: #ccc;
+  font-size: 24rpx;
+  font-family: monospace;
+}
+
+.log-clear{
+  color: #ccc;
+  font-size: 24rpx;
+  font-family: monospace;
+}
+
+.log-scroll {
+  height: 300rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.log-text {
+  color: #0f0;
+  font-size: 24rpx;
+  line-height: 1.5;
+  font-family: 'Courier New', Courier, monospace;
 }

@@ -1,34 +1,12 @@
 {
   "pages": [
-    "pages/connect/connect",
-    "pages/publish/publish",
-    "pages/subscribe/subscribe"
+    "pages/connect/connect"
   ],
-  "tabBar": {
-    "color": "#FCFCFC",
-    "selectedColor": "#51A937",
-    "borderStyle": "white",
-    "backgroundColor": "#191919",
-    "list": [
-      {
-        "pagePath": "pages/connect/connect",
-        "iconPath": "images/icon_cloud_dark.png",
-        "selectedIconPath": "images/icon_cloud_HL.png",
-        "text": "连接到平台"
-      },
-      {
-        "pagePath": "pages/publish/publish",
-        "iconPath": "images/icon_cloud_dark.png",
-        "selectedIconPath": "images/icon_cloud_HL.png",
-        "text": "上报数据"
-      },
-      {
-        "pagePath": "pages/subscribe/subscribe",
-        "iconPath": "images/icon_cloud_dark.png",
-        "selectedIconPath": "images/icon_cloud_HL.png",
-        "text": "订阅topic"
-      }
-    ]
-  },
-  "sitemapLocation": "sitemap52.json"
+  "sitemapLocation": "sitemap52.json",
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#191919",
+    "navigationBarTitleText": "华为云 ESP32 监控台",
+    "navigationBarTextStyle": "white"
+  }
 }

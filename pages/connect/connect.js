@@ -3,15 +3,16 @@ Page({
    * 页面的初始数据
    */
   data: {
-      iotdaHttpsHost: 'https://cfe048c2e1.st1.iotda-app.cn-north-4.myhuaweicloud.com',
-      iamDomainId: '', // 可选，优先使用域ID鉴权
+      // iotdaHttpsHost: 'https://cfe048c2e1.st1.iotda-app.cn-north-4.myhuaweicloud.com',
+      iotdaHttpsHost: 'https://720e1b4a1a.st1.iotda-app.cn-north-4.myhuaweicloud.com',
+      iamDomainId: 'ff13b587b8cc4be4911a4c64c3411213', // 可选，优先使用域ID鉴权
       iamDomain: '', // 账号所属域名，通常与账号名一致
       iamName: '', // 填入你的华为云登录账号名
       iamPwd: '',  // 填入你的华为云登录密码
       // 填入北京四(cn-north-4)的Project ID。鼠标指到控制台右上角自己的名字->我的凭证->项目列表中找 cn-north-4 对应的项目ID
-      projectId: '', 
+      projectId: 'c0dedd3506864ca8962623d654234434',
       // 直接填入你 ESP32 硬件对应的那个真实 Device ID
-      esp32Id: '69d7b776cbb0cf6bb94f65e5_ESP32_savebox',
+      esp32Id: '6a0337a0cbb0cf6bb95a288b_ESP32_savebox',
       log: '',
       token: '',
       // 新加UI状态
@@ -101,6 +102,10 @@ Page({
     wx.showLoading({ title: '获取Token中' });
     that.appendLog('开始请求 IAM Token...');
 
+    const scopeProject = that.data.projectId
+      ? { id: that.data.projectId }
+      : { name: "cn-north-4" };
+
     wx.request({
       url: 'https://iam.cn-north-4.myhuaweicloud.com/v3/auth/tokens',
       method: 'POST',
@@ -117,7 +122,7 @@ Page({
             }
           },
           "scope": {
-            "project": { "name": "cn-north-4" }
+            "project": scopeProject
           }
         }
       },
@@ -460,7 +465,7 @@ Page({
     
     // 构造请求参数
     let commandData = {
-      "service_id": "savebox_state", // 你定义的设备服务模型ID
+        "service_id": "savebox_state", // 你定义的设备服务模型ID
       "command_name": cmdName,       // 动态获取：例如 'lock' 或 'alarm' 等
       "paras": {}
     };

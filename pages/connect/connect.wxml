@@ -63,13 +63,13 @@
     <view class="section-title" style="margin-top: 30rpx;">快捷指令下发</view>
     <view style="display: flex; flex-wrap: wrap; margin-bottom: 20rpx; padding:0 10rpx;">
       <!-- 锁控制，根据配置：command_name 为 lock，参数为 setLock (已反转) -->
-      <view class="combtn font14 color-fff" style="background-color: #f5222d; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="lock" data-cmdkey="setLock" data-val="false">锁定(false)</view>
-      <view class="combtn font14 color-fff" style="background-color: #07c160; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="lock" data-cmdkey="setLock" data-val="true">开锁(true)</view>
+      <view class="combtn font14 color-fff" style="background-color:#07c160; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="lock" data-cmdkey="setLock" data-val="false">开锁(true)</view>
+      <view class="combtn font14 color-fff" style="background-color: #f5222d; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="lock" data-cmdkey="setLock" data-val="true">锁定(false)</view>
     </view>
     <view style="display: flex; flex-wrap: wrap; padding:0 10rpx;">
       <!-- 报警控制：触发蜂鸣器报警 durationMs(10000) 10秒 -->
-      <view class="combtn font14 color-fff" style="background-color: #fa8c16; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="beep" data-cmdkey="durationMs" data-val="10000">蜂鸣器报警(10s)</view>
-      <view class="combtn font14 color-fff" style="background-color: #8c8c8c; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="beep" data-cmdkey="durationMs" data-val="0">关闭报警(0s)</view>
+      <view class="combtn font14 color-fff" style="background-color: #fa8c16; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="beep" data-cmdkey="durationMs" data-val="10000">蜂鸣器报警(1s)</view>
+      <!-- <view class="combtn font14 color-fff" style="background-color: #8c8c8c; flex:1; margin: 10rpx; height: 70rpx; line-height: 70rpx;" bindtap="handleSendCmd" data-cmdname="beep" data-cmdkey="durationMs" data-val="0">关闭报警(0s)</view> -->
     </view>
 
         <view class="combtn font16 color-fff _w100" style="background-color: #fa8c16; margin-top:30rpx;" bindtap="diagnoseAccess">云端权限诊断</view>
